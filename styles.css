@@ -209,10 +209,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 /* ---------- Projects ---------- */
 .projects { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(48px, 6vw, 88px) clamp(16px, 2.4vw, 32px); }
 .project { display: flex; flex-direction: column; gap: 22px; }
-.project:nth-child(1) { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: clamp(20px, 3vw, 40px); align-items: end; }
-.project:nth-child(2) { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(20px, 3vw, 40px); align-items: end; }
-.project:nth-child(2) .project__media { order: 2; }
-.project:nth-child(2) h3 { font-size: clamp(30px, 3.6vw, 48px); }
+.project { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: clamp(20px, 3vw, 40px); align-items: end; }
+.project:nth-child(even) { grid-template-columns: 5fr 7fr; }
+.project:nth-child(even) .project__media { order: 2; }
 
 .project__media {
   position: relative; display: grid; place-items: center;
@@ -285,8 +284,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 
 .project__body { display: flex; flex-direction: column; gap: 12px; }
 .project__top { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-3); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.project h3 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
-.project:nth-child(1) h3 { font-size: clamp(30px, 3.6vw, 48px); }
+.project h3 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
 .project h3 a { display: inline; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .6s var(--ease-expo); }
 .project h3 a:hover { background-size: 100% 1px; }
 .project h3 svg { font-size: .6em; margin-left: .25em; vertical-align: .15em; transition: transform .5s var(--ease-expo); }
@@ -374,8 +372,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .project:nth-child(1), .project:nth-child(2) { grid-template-columns: 1fr; }
-  .project:nth-child(2) .project__media { order: 0; }
+  .project, .project:nth-child(even) { grid-template-columns: 1fr; }
+  .project:nth-child(even) .project__media { order: 0; }
   .about { padding-left: 0; }
   .exp-cols { margin-left: 0; }
   .about__cols { grid-template-columns: 1fr 1fr; }
